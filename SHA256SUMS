@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
 f57150c7c2444a8f4d26126f5c0f4a0b6f2c99b7ed0a62478fe30af0c9fcbb09  ./LICENSE
-ef591f47b4a821e593e75c3f59b59098b509e43c9d2451e1a00d774c4669bd3a  ./START-HERE.html
+c64f377b71263c99f529310223f8c4bba1f66272b58efab920dca9619c0cffe9  ./START-HERE.html
 58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b  ./assets/Manrope-OFL.txt
 7c9c60d061852e9d48289b6399ee5c6c429be703339549f6b708b3e52d7aa73e  ./assets/anime.umd.min.js
 3f3e835a9952cfc2a6ca836fb95b3257c981f24fa3ef51249055acb09931897b  ./assets/animejs-LICENSE.md
@@ -24,9 +24,13 @@ f3ef50c71c9cd4aea4196798ee0b505f5a1fc3f23ce767d3ea1ad098cae1adb3  ./assets/repla
 ff2e9a4ea02e8209ca427136399f83bd1bb48189d6ef4c2e73f9a5ad814fe2a9  ./assets/report-briefing.css
 5ef4918e2c40f69bb5a2cb690ec0a71dfe093ec88d69ba1ca4bfdec8264da152  ./assets/report-briefing.js
 bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601  ./assets/three-LICENSE.txt
-25430d7bf29f5e73ac565efd77fa20c63c2fca1e53440cc594ddadf2bf5bf532  ./crash-time-machine.html
-ef591f47b4a821e593e75c3f59b59098b509e43c9d2451e1a00d774c4669bd3a  ./index.html
-f2c8d44972e5d4b76161b63bb49bba735468165bd9f82dc8bee0712f68a4741c  ./morning-report.html
+c656183b75c4a8d7038f2f340f407d353ef35f94f992c75612a9d8f7f8155e3e  ./crash-time-machine.html
+4eff55792601f391972cb54546596abf0db28d86e6fc48b62aef22d847c414e2  ./evidence/option-c-report.md
+b38aac279b61c46b475bf6d431301a143ef85c4d4a1aee8c82fe8182c88207d7  ./evidence/option-c-restart.json
+e834aefbf5317bf30bc37f97fa21bdc46c104e787b7dcea6a57781097af40d3f  ./evidence/option-c.zip
+c64f377b71263c99f529310223f8c4bba1f66272b58efab920dca9619c0cffe9  ./index.html
+adb27594418be54aa3d24228b76cdd8a4a409ecedff2bf05f254f4f318375880  ./morning-report.html
+96dc450fbc1680b112db228594525a5c2ba8a2451b4bf3fb194c4ed63a7a61d9  ./option-c.html
 e5d0d15719b615d13f9a11cdb327126175526be6bb5f45237c1810d266cc31d7  ./runs/2026-12-18/cases.csv
 daa0d9e5e717c1dc1ec131d317f1f234c8a444fed29327efc58c5932ffac6121  ./runs/2026-12-18/entry.json
 1cfc4a75242832c8727b4c56eafe4e0def770844aa3c7d4e83ef1849bd518cbc  ./runs/2026-12-18/guards.csv
