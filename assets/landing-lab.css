@@ -1,0 +1,50 @@
+
+/* Bench: all commands occupy one rail above variable content, at every viewport. */
+.bench-rail{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem;margin:1.6rem 0 0;padding:.72rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bench-rail .controlrow,.bench-rail .transport{margin:0;gap:.46rem}
+.bench-rail button{flex:none;min-height:42px;white-space:normal;line-height:1.18;transition:background-color .18s,border-color .18s,color .18s}
+.bench-rail button:hover:not(:disabled),.bench-rail button:active{transform:none}
+.bench-rail #advance{inline-size:13.2rem;max-inline-size:100%;min-height:44px}
+.bench-rail #play{inline-size:9rem}.bench-rail #reset{inline-size:4.75rem}
+.bench-narration,.role-envelope{display:grid;align-items:start;min-width:0}
+.bench-narration>*,.role-envelope>*{grid-area:1/1;min-width:0}
+.cp-measure{visibility:hidden!important;pointer-events:none!important;user-select:none!important}
+#simulation .sim-body{margin-top:1.45rem}.bench-narration h3{hyphens:auto;text-wrap:pretty}.progressdots{margin-top:.6rem}
+.flow{overflow:hidden}.flow-notebook{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:0 14px;border-bottom:1px solid var(--line);padding:9px 0;font:560 .63rem var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+#bench-wire-state{color:var(--cream);text-align:right}.flow svg .bench-leg{fill:none;stroke:var(--blush);stroke-width:2;stroke-dasharray:4 6;opacity:0}
+[data-bench="1"] .flow svg .out-leg,[data-bench="3"] .flow svg .out-leg,[data-bench="5"] .flow svg .out-leg{opacity:1}
+[data-bench="2"] .flow svg .return-leg{opacity:.72;stroke:var(--coral);stroke-dasharray:2 12}
+#ack-cut{opacity:0}.flow svg #ack-cut circle{fill:var(--deep);stroke:var(--coral);stroke-width:1.4}.flow svg #ack-cut path{stroke:var(--coral);stroke-width:2.5}
+[data-bench="2"] #ack-cut{opacity:1}
+.flow svg .bench-leg,#ack-cut{transition:opacity .18s ease}
+.flow #signal{stroke:var(--deep);stroke-width:2}
+[data-bench="2"] .flow #signal{opacity:0}
+.receipt-tags .tag{clip-path:polygon(0 0,100% 0,100% 92%,88% 100%,76% 91%,62% 100%,50% 91%,38% 100%,25% 91%,12% 100%,0 92%);padding-bottom:.34rem}
+[data-bench="4"] #guarded .tag,[data-bench="5"] #guarded .tag:last-child{background:#e7efdd}
+[data-bench="4"] .sinks>div:first-child,[data-bench="5"] .sinks>div:first-child{box-shadow:inset 0 -2px var(--blush)}
+.sponsorgrid .nodes{--reach:0}.sponsorgrid .nodes:before{top:10%;bottom:10%;background:var(--line)}
+.sponsorgrid .nodes:after{content:"";position:absolute;z-index:0;left:19px;top:10%;bottom:10%;width:1px;background:var(--blush);transform-origin:top;transform:scaleY(var(--reach));transition:transform .32s var(--ease);pointer-events:none}
+.nodes .node{z-index:1}.node[aria-pressed=true] .num{box-shadow:0 0 0 3px rgba(255,107,91,.12)}
+.matrix-row>span:first-child .adk-count{display:block;font:600 .73rem var(--mono);color:var(--cream);line-height:1;letter-spacing:.04em;margin:.22rem 0 .08rem}
+.matrix-row [data-row]{min-width:0}.matrix-row [data-row="calls"] .mark{width:7px;height:7px;border-radius:50%;background:var(--cream)}.matrix-row [data-row="calls"] .mark.extra{background:var(--coral)}
+.matrix-row [data-row="raw"] .mark,.matrix-row [data-row="safe"] .mark{width:6px;height:15px;clip-path:polygon(0 0,100% 0,100% 84%,65% 100%,30% 85%,0 100%)}
+html.js .flow-notebook,.matrix{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.bench-rail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.bench-rail .controlrow{display:block;min-width:0}.bench-rail #advance{padding:5px 7px;width:100%;font-size:.76rem;height:46px}.bench-rail #play{inline-size:5.25rem;font-size:.74rem;padding:4px 5px;min-height:44px}.bench-rail #reset{inline-size:3.25rem;font-size:.74rem;padding:4px 5px;min-height:44px}.bench-rail .transport{gap:4px}.receipt-tags .tag{padding-inline:6px}.sim-body{grid-template-columns:minmax(0,1fr)}.flow-notebook{margin:0 10px}.versionbar button{min-height:44px}}
+@media(prefers-reduced-motion: reduce){.bench-leg,#ack-cut,.nodes:after{transition:none!important}}
+html:not(.js) .bench-rail{display:none}
+html.js #simulation .bench-rail{display:flex;width:100%}
+@media(max-width:650px){html.js #simulation .bench-rail{display:grid;grid-template-columns:minmax(0,1fr) auto}html.js #simulation .bench-rail .controlrow{display:block}html.js #simulation .bench-rail #advance{width:100%;inline-size:100%}}
+/* The desktop receipt floats in its own layer, independent of scroll and pointer translation. */
+@media(prefers-reduced-motion:no-preference){.land:not(.motionoff):not(.hero-away):not(.tab-away) .lab-art .paper-art{animation:cp-receipt-lift 15s ease-in-out infinite}.land.hero-away .lab-art .paper-art,.land.tab-away .lab-art .paper-art{animation-play-state:paused}
+@keyframes cp-receipt-lift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+[data-bench="2"] .flow #signal{animation:cp-return-loss .7s ease-out both}
+@keyframes cp-return-loss{0%,65%{opacity:1}100%{opacity:0}}
+[data-bench="2"] #ack-cut{animation:cp-fault-arrives .72s ease-out both}
+@keyframes cp-fault-arrives{0%,68%{opacity:0}100%{opacity:1}}
+[data-bench="1"] .flow .out-leg,[data-bench="3"] .flow .out-leg,[data-bench="5"] .flow .out-leg{animation:cp-carry .72s ease-out}
+@keyframes cp-carry{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+}
+.motionoff #simulation *, .tab-away #simulation *{animation:none!important}
+
+/* Keep the visible command rail anchored if descriptive copy is expanded. */
+#simulation{overflow-anchor:none}

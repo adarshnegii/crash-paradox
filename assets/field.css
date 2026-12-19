@@ -1,0 +1,74 @@
+html[data-flow=on]{scroll-behavior:smooth}
+.flow-depth,.flow-rim,.flow-track{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.flow-depth{z-index:-1;mask-image:linear-gradient(90deg,transparent 7%,#0003 31%,black 62%)}
+.flow-depth div,.flow-depth i{position:absolute;inset:0;display:block}
+.flow-depth .azure{background:radial-gradient(ellipse closest-side,#86caffb8,#528bfa88 44%,transparent);inset:-27% -7% 6% 39%}
+.flow-depth .ember{inset:8% -16% -7% 47%;background:radial-gradient(ellipse closest-side,#ff9377ca,#ff69569c 36%,#d553723d 70%,transparent)}
+.flow-depth .ray{inset:-55% 14% -50% 61%;background:linear-gradient(90deg,transparent,#bae4ff22 28%,#caeaff75 45%,#badfff25 50%,transparent 80%)}
+.flow-depth .iris{inset:-44% -28% -52% 46%;background:conic-gradient(from 188deg at 44% 52%,transparent 6%,#bceaff50 11%,transparent 17% 40%,#ffd3ba54 48%,transparent 55% 76%,#ff9a8066 84%,transparent 87%)}
+.flow-depth:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#07112f47 0,#07112f08 6px,#ecf9ff21 9px,#07112f40 12px);mask-image:linear-gradient(90deg,transparent 34%,black 74%)}
+.flow-rim{position:fixed;z-index:4;mask-image:linear-gradient(90deg,#0009,transparent 12% 88%,#0009)}
+.flow-rim:after{content:"";position:absolute;inset:-35% 0;background:radial-gradient(ellipse 16% 35% at 0% 33%,#598aff77,transparent),radial-gradient(ellipse 12% 28% at 100% 56%,#ff735d73,transparent);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-19%)}to{transform:translateY(21%)}}
+.flow-track{position:fixed;bottom:auto;height:3px;z-index:999;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ff6b5b,#ffa080 92%,#fff4db)}
+.flow-track:after{content:"";position:absolute;right:0;width:60px;height:100%;box-shadow:0 1px 12px #ff6b5b}
+html[data-flow=off] :is(.flow-rim,.flow-depth,.flow-track){display:none}
+html[data-flow=off]{scroll-behavior:auto!important}
+@media(max-width:760px){.flow-depth{mask-image:linear-gradient(160deg,transparent 7%,#0002 32%,#000b 68%,black)}.flow-depth .azure{left:10%;top:12%}.flow-depth .ember{left:16%;top:43%}.intro .flow-depth{opacity:.45}.flow-rim{display:none}}
+@media(prefers-reduced-motion:reduce),print{.flow-rim,.flow-depth,.flow-track{display:none}}
+.intro .flow-depth{opacity:.49;mask-image:linear-gradient(90deg,transparent 25%,#0004 59%,#000 85%)}
+.hero .flow-depth{transform:translate3d(0,var(--shift,0px),0) scale(1.12)}
+@media(min-width:761px){.hero .flow-depth{mask-image:linear-gradient(90deg,transparent 29%,#0002 43%,black 67%)}}
+
+/* Night Shift / light field. All light is illustration, never measured telemetry.
+   The ambient plate is behind content inside its own section. It cannot
+   receive input, obscure a focus ring, or change the layout of a control. */
+:root{--field-ease:cubic-bezier(.22,1,.36,1);--field-smooth:200ms}
+.field-zone{position:relative;isolation:isolate}
+.field-sky{--lamp:.87;--sweep:.58;--azure:#699dde;--glow:#c57567;--ribs:.65;pointer-events:none;user-select:none;position:absolute;inset:0;z-index:-1;overflow:hidden;contain:strict;opacity:var(--field-density,.82);mask-image:linear-gradient(180deg,transparent,black min(64px,16%),black 86%,transparent)}
+.field-sky,.field-sky *{box-sizing:border-box}
+.field-lens{position:absolute;inset:0;transform:translate3d(var(--cp-present-x,0px),var(--cp-present-y,0px),0);transition:transform 480ms var(--field-ease)}
+.field-emitter{position:absolute;right:clamp(-90px,-5vw,-15px);top:-10%;width:min(78%,1050px);height:min(120%,760px);opacity:var(--lamp);background:radial-gradient(ellipse at 80% 58%,color-mix(in srgb,var(--azure) 52%,transparent),transparent 36%),radial-gradient(ellipse at 88% 41%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 42%),radial-gradient(ellipse at 65% 71%,color-mix(in srgb,var(--azure) 26%,transparent),transparent 58%);transform-origin:75% 60%;animation:cp-light-travel 18s ease-in-out infinite alternate;animation-play-state:paused}
+.field-shaft{position:absolute;right:2%;top:-10%;width:min(47%,520px);height:min(130%,760px);opacity:var(--sweep);background:linear-gradient(104deg,transparent 38%,#8eaec627 48%,#9bbfdb68 50%,#8eaec624 54%,transparent 64%);animation:cp-aperture 16s ease-in-out infinite alternate;animation-play-state:paused}
+.field-sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(93deg,#040a1600 0 6px,#040a1626 7px,#98b4d319 8px,#040a1600 10px);opacity:var(--ribs);mask-image:linear-gradient(90deg,transparent 38%,#000a 75%,black)}
+.field-sky[data-variant="1"] .field-emitter{right:auto;left:-23%;top:6%;--azure:#7d83bd;--glow:#bc7366}
+.field-sky[data-variant="1"] .field-shaft{right:auto;left:-5%;transform:rotate(170deg)}
+.field-sky[data-variant="1"]::after{mask-image:linear-gradient(90deg,black,transparent 68%)}
+.field-sky[data-variant="2"] .field-emitter{right:8%;top:10%;--azure:#538ea8;--glow:#c27777}
+.field-sky[data-variant="2"] .field-shaft{right:23%;top:4%}
+.field-sky[data-tone="paper"]{--azure:#265d8c;--glow:#dc775f;--ribs:.45;--sweep:.5;--field-density:.6;color-scheme:light}
+.field-sky[data-tone="paper"] .field-emitter{height:100%;width:62%;top:8%;opacity:.65}
+.field-sky[data-tone="quiet"]{--field-density:.53;--ribs:.47;--lamp:.75;--sweep:.38}
+.field-sky[data-tone="console"]{--field-density:.87;--sweep:.65}
+.field-sky[data-tone="footer"]{--field-density:.9;--ribs:.55;mask-image:linear-gradient(180deg,transparent,black 24%)}
+.field-sky[data-tone="footer"] .field-emitter{height:180%;top:-40%}
+@keyframes cp-light-travel{from{transform:translate3d(-10%,7%,0) scale(.87)}to{transform:translate3d(7%,-5%,0) scale(1.09)}}
+@keyframes cp-aperture{from{transform:translate3d(-23%,3%,0) skewX(-7deg)}to{transform:translate3d(18%,-3%,0) skewX(6deg)}}
+@keyframes cp-edge-travel{from{transform:translate3d(0,-15%,0)}to{transform:translate3d(0,17%,0)}}
+html[data-flow="on"]:not([data-cp-hidden]) .field-zone[data-field-live] .field-emitter,
+html[data-flow="on"]:not([data-cp-hidden]) .field-zone[data-field-live] .field-shaft{animation-play-state:running}
+.flow-rim::after{animation:cp-edge-travel 19s ease-in-out infinite alternate}
+html[data-cp-hidden] :is(.field-emitter,.field-shaft,.flow-rim)::after{animation-play-state:paused!important}
+html[data-cp-hidden] .flow-rim{display:none}
+.flow-depth>div{transition:transform 480ms var(--field-ease);transform:translate3d(var(--cp-present-x,0px),var(--cp-present-y,0px),0)}
+html[data-flow="off"] .field-lens{transition:none;transform:none}
+html[data-flow="off"] .field-sky{opacity:calc(var(--field-density,.82) * .76)}
+::selection{background:#ff8a7c;color:#091225}
+@media(max-width:700px){
+ .field-emitter{width:96%;height:min(68%,540px);right:-27%;top:2%}
+ .field-sky[data-variant="1"] .field-emitter{left:-39%;top:2%}
+ .field-shaft{width:61%;right:-14%}
+ .field-sky[data-tone="paper"] .field-emitter{width:98%;right:-34%}
+ .field-sky{--ribs:.48;--field-density:.72}
+ .field-sky[data-tone="quiet"]{--field-density:.44}
+}
+@media(prefers-reduced-motion:reduce){.field-sky *{animation:none!important;transition:none!important}.field-lens{transform:none!important}}
+@media(forced-colors:active),print{.field-sky,.flow-depth,.flow-track,.flow-rim{display:none!important}}
+.field-emitter{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 76%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 81%,transparent);mask-composite:intersect}
+.field-shaft{mask-image:radial-gradient(ellipse 84% 52% at 50% 50%,black 32%,transparent 98%)}
+/* Page-local decorative keyframes can live on pseudos (e.g. the replay lamp).
+   Pause those too; keep the painted artwork, links and controls available. */
+html:is([data-flow="off"],[data-cp-hidden]) *,
+html:is([data-flow="off"],[data-cp-hidden]) *::before,
+html:is([data-flow="off"],[data-cp-hidden]) *::after{animation-play-state:paused!important;transition-duration:0s!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-play-state:paused!important;transition-duration:0s!important}}
